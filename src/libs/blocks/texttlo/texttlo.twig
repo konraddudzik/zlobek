@@ -1,0 +1,13 @@
+<section class="texttlo" style="background-color:{{fields.tlo}}">
+    <div class="texttlo__row align_{{fields.left}}">
+        {% if fields.t %}
+        <div class="texttlo__t" style="color:{{fields.headcolor}}">{{fields.t}}</div>
+        {% endif %}
+        {% if fields.desc %}
+        <div class="texttlo__desc" style="color:{{fields.kolor}}">{{fields.desc}}</div>
+        {% endif %}
+        {% if fields.podpis %}
+        <div class="texttlo__podpis" style="color:{{fields.kolor}}">{{fields.podpis}}</div>
+        {% endif %}
+    </div>
+</section>

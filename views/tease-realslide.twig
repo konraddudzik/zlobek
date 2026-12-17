@@ -1,0 +1,14 @@
+<article class="tease tease-{{post.type}}" id="tease-{{post.id}}">
+	{% block content %}
+		<div class="real__img">
+			{% if post.thumbnail %}
+				<img src="{{post.thumbnail.src | resize(500)}}" />
+			{% endif %}
+		</div>
+		<div class="real__content">
+			<div class="real__content--date">{{post.date}}</div>
+			<a class="real__content--t" href="{{post.link}}">{{post.title}}</a>
+			<a class="real__content--btn mainbtn" href="{{post.link}}">Czytaj studium przypadku</a>
+		</div>
+	{% endblock %}
+</article>

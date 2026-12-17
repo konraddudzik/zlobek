@@ -1,0 +1,18 @@
+<div class="skroty">
+    {% for s in fields.boxy %}
+        <a href="{{s.link.url}}" class="skroty__item skroty__itembg--{{s.kolor}}">
+            <div class="skroty__item--icon">
+                {% include 'elements/image.twig' with {img:s.icon} only %} 
+            </div>
+            <div class="skroty__item--content">
+                <div class="skroty__item--t">{{ s.t }}</div>
+                <div class="skroty__item--desc">{{ s.desc }}</div>
+            </div>
+            <div class="skroty__item--link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 12H19M13 18L19 12L13 6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="#203C43"/>
+                </svg>
+            </div>
+        </a>
+    {% endfor %}
+</div>

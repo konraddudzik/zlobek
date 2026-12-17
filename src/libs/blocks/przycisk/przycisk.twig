@@ -1,0 +1,33 @@
+<div class="btnrow xcenter{{fields.center}} xright{{fields.w_prawo}}">
+    <a href="{{fields.przycisk.url}}" target="{{fields.przycisk.target}}" class="mainbtnarr red{{fields.red}} white{{fields.white}}">
+        {% if fields.telefon %}
+        <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35" fill="none">
+            <g clip-path="url(#clip0_676_5136)">
+                <path d="M32.2456 23.1504C33.4594 23.454 34.2274 24.5694 34.1011 25.8424L33.7201 29.8437C33.5166 33.2333 31.1943 34.5358 28.2522 34.0137C13.7229 32.2367 2.75882 21.2883 0.977463 6.73893C0.144542 0.755613 4.96924 1.36636 9.14881 0.890089C10.4297 0.755821 11.5347 1.52934 11.8383 2.74308L12.8864 6.91092C13.1821 8.26927 13.9686 9.9028 12.9238 11.2306L11.1577 14.2361C10.7993 14.7457 10.7342 15.3329 10.9641 15.8154C12.7098 19.4709 15.5118 22.3044 19.101 24.0628C19.5756 24.3006 20.1728 24.2402 20.6358 23.9089L23.8022 22.0354C25.0933 21.0274 26.7495 21.8157 28.0904 22.1044L32.2456 23.1504Z" fill="white"/>
+            </g>
+            <defs>
+                <clipPath id="clip0_676_5136">
+                <rect width="35" height="35" fill="white"/>
+                </clipPath>
+            </defs>
+            </svg>
+        </span>
+        {% endif %}
+        {% if fields.mail %}
+        <span class="icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35" fill="none">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M22.2502 18.6194L20.2995 20.5709C19.5569 21.3127 18.5499 21.7299 17.5002 21.7299C16.4504 21.7299 15.4434 21.3127 14.7009 20.5709L12.7502 18.6194L2.22656 29.1431C2.54323 29.2943 2.89235 29.375 3.25019 29.375H31.7502C32.108 29.375 32.4571 29.2943 32.7738 29.1431L22.2502 18.6194Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M33.8928 6.97656C34.044 7.29322 34.1247 7.64236 34.1247 8.00019V27.0002C34.1247 27.358 34.044 27.7071 33.8928 28.0238L23.3691 17.5002L33.8928 6.97656Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M1.10696 6.97638L11.6306 17.5L1.10696 28.0236C0.955751 27.707 0.875 27.3578 0.875 27C0.875 22.1328 0.875 12.8672 0.875 8C0.875 7.64217 0.955751 7.29304 1.10696 6.97638Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M32.7738 5.85696C32.4571 5.70575 32.108 5.625 31.7502 5.625C25.1263 5.625 9.87406 5.625 3.25019 5.625C2.89235 5.625 2.54323 5.70575 2.22656 5.85696L15.8211 19.4507C16.266 19.8964 16.87 20.1465 17.5002 20.1465C18.1304 20.1465 18.7344 19.8964 19.1793 19.4507L32.7738 5.85696Z" fill="white"/>
+            </svg>
+        </span>
+        {% endif %}
+        
+        {{fields.przycisk.title}}
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M4 12H19M13 18L19 12L13 6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="#52A6C0"/>
+        </svg>
+    </a>
+</div>

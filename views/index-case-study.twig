@@ -1,0 +1,76 @@
+{% extends "base.twig" %}
+{% block content %}
+    {% set term_title = term ? term.title : szablon.naglowek_archiva_case_study %}
+	<section id="s{{loop.index}}" class="sectiontopblog">
+        <div class="wrapper">
+            <div class="sectiontop--bread">
+                {% apply shortcodes %}
+                    [wpseo_breadcrumb]
+                {% endapply  %}
+            </div>
+            {% if term_title %}
+                <h1 class="sectiontopblog__t">{{ term_title }}</h1>
+            {% endif %}
+        </div>
+	</section>   
+
+	<div class="separator"></div>
+    {% if not is_paged %}
+        <div class="blogtop">
+            <div class="wrapper">
+                <div class="blogtop__full">
+                    {% apply shortcodes %}
+                        [real_cat_top]
+                    {% endapply %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+	<div class="separator"></div>
+    <div class="blog">
+		<div class="wrapper allblog">
+			<div class="sw__wrap" >
+                <div class="sw__colpost sw__colpost--lows">
+					{% for post in posts %}
+						{% include ['tease-'~post.post_type~'.twig', 'tease.twig'] %}        
+					{% endfor %}
+				</div>
+                {% include 'partial/pagination.twig' with { pagination: posts.pagination({show_all: false, mid_size: 3, end_size: 2}) } %}
+			</div>
+		</div>
+	</div>
+
+    {% if posts|length and posts.pagination %}
+        {% include 'partial/pagination.twig' with {
+            pagination: posts.pagination({
+                show_all: false,
+                mid_size: 3,
+                end_size: 2
+            })
+        } %}
+    {% endif %}
+    <div class="separator"></div>
+    <section id="s{{loop.index}}" class="ctaform">
+        <div class="wrapper">
+            <div class="ctaform__row">
+                <div class="ctaform__col ctaform__col--1" style="background-image:url('{{szablon.ctaform.bg.url}}');">
+                    <div class="ctaform__col--text">
+                        <h3 class="ctaform__t">{{szablon.ctaform.t1}}</h3>
+                        <div class="ctaform__desc">{{szablon.ctaform.desc}}</div>
+                    </div>
+                </div>
+                <div class="ctaform__col ctaform__col--2">
+                    <div class="ctaform__col--form">
+                        <div class="ctaform__tf">{{szablon.ctaform.t2}}</div>
+                        <div class="ctaform__descf">{{szablon.ctaform.desc2}}</div>
+                        <div class="ctaform__form">
+                            {% apply shortcodes %}
+                                {{szablon.ctaform.formularz}}
+                            {% endapply  %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>  
+{% endblock %}

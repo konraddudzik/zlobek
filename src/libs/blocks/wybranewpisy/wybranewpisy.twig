@@ -1,0 +1,26 @@
+<section id="s{{loop.index}}" class="swx">
+        <div class="prodslick__topx">
+            <h2 class="prodslick__t wp-block-heading is-style-section__title--real centertitle">{{ fields.t }}</h2>
+            <div class="separator"></div>
+        </div>
+        <div class="swiperpost swiper">
+            <div class="swiper-wrapper">
+                {% if fields.wpisy %}
+                    {% set prodtoloop = fields.wpisy %}
+                {% else %}
+                    {% set prodtoloop = post_three %}
+                {% endif %}
+                {% for post_id in prodtoloop %}
+                    {% set post = get_post(post_id) %}
+                    <div class="swiper-slide swiperpost__item">
+                        {% include ['tease-' ~ post.post_type ~ '.twig', 'tease.twig'] %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="separator"></div>
+            <div class="swiper-scrollbar"></div>
+        </div>
+		<div class="showmorex">
+			<a href="{{ fields.btn.url }}" target="{{ fields.btn.target }}">{{ fields.btn.title }}</a>
+		</div>
+</section>

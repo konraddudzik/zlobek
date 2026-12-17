@@ -1,0 +1,21 @@
+{% if items %}
+    <ul class="menutop menutop-parent-{{ i + 1 }}">
+        {% for item in items %}
+            <li class="{{ item.classes|join(' ') }}">
+                <a href="{{ item.link }}"
+                   target="{{ item.target }}"
+                   aria-haspopup="{{ item.children ? 'true' : 'false' }}"
+                   aria-expanded="false">
+                    {{ item.title }}
+                </a>
+
+                {% if item.children %}
+                    {% include "menu.twig" with {
+                        items: item.children,
+                        i: i + 1
+                    } %}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

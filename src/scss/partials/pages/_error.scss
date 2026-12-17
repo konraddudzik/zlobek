@@ -1,0 +1,85 @@
+@use "../../modules/index" as *;
+.error404{
+    &__row{
+        background-color: #fff;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        .wrapper{
+            display: flex;
+            justify-content: center;
+        }
+    }
+    &__bread{
+        padding: 20px 0;
+        .st__bread{
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: flex-start;
+            span,a{
+                text-align: center;
+                color: #191919;
+                font-family: "Rubik";
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 300;
+                line-height: normal;
+                letter-spacing: 0.1em;
+                transition-duration: 0.2s;
+            }
+            a{
+                margin-right: 5px;
+                margin-left: 5px;
+                &:hover{
+                    text-decoration: underline;
+                    transition-duration: 0.2s;
+                }
+            }
+            & > span{
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            .breadcrumb_last{
+                margin-left: 5px;
+            }
+            span{
+                span:first-of-type{
+                    height: 20px;
+                    display: flex;
+                    a{
+                        margin-left: 0;
+                        font-size: 0px;
+                        width: 20px;
+                        height: 20px;
+                        background-image: url(/wp-content/themes/zlobek/assets/gfx/breadhouseb.png);
+                        display: inline-block;
+                        background-position: center;
+                        background-repeat: no-repeat;
+                        background-size: contain;
+                    }
+                }
+            }
+        }
+    }
+    &__image{
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+        img{
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center;
+        }
+    }
+    &__desc{
+        text-align: center;
+        margin-top: 30px;
+    }
+    &__buttonrow{
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
+    }
+}

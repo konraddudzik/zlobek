@@ -1,0 +1,48 @@
+{% extends "tease.twig" %}
+
+{% block content %}
+	<div class="sw__post">
+		<div class="sw__image">
+			{% if post.thumbnail.src %}
+				<a href="{{post.link}}">
+					<img src="{{ post.thumbnail.src|resize(500)}}" alt="{{post.title}}"/>
+				</a> 
+			{% else %}
+				<a href="{{post.link}}">
+					<img src="/wp-content/uploads/2025/03/emptypost.png" />
+				</a> 
+			{% endif %}
+			
+			
+		</div>
+		<div class="sw__content">
+			<div class="bs__cats">
+                    <div class="bs__catwyr">Wyróżniony</div>
+				{% for post_cat in post.categories %}
+					{% if loop.last	 %}
+						<a href="{{post_cat.link}}">{{post_cat.name}}</a>
+					{% else %}
+						<a href="{{post_cat.link}}">{{post_cat.name}}</a>    
+					{% endif %}
+				{% endfor %}        
+			</div>
+			<div class="sw__title"><a href="{{post.link}}">{{ post.title| excerpt(10) }}</a></div>
+			<div class="sw__desc">
+				{{ post.excerpt|striptags|slice(0, 250) }}...
+			</div>
+            {% set avatar = get_image(post.author.meta('avatar')) %}
+            
+			<div class="sw__meta sw__meta--full">
+                {% if avatar %}
+                    <div class="sw__meta--avatar">
+                        <img src="{{ avatar }}" alt="{{ post.author.name }}">
+                    </div>
+                {% endif %}
+				<span class="sw__autname">{{ post.author.first_name }} {{ post.author.last_name }} &nbsp;&nbsp;</span>
+				<span class="sw__date">{{ post.modified_date('j F, Y') }}</span>
+                <span class="sw__time">{{ post.reading_time }} min czytania</span>
+				
+			</div>
+		</div>	
+	</div>
+{% endblock %}

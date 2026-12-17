@@ -1,0 +1,15 @@
+<section class="partnerzy">
+    <div class="partnerzy__top">
+        <h3 class="wp-block-heading is-style-section__title--real centertitle">{{fields.t}}</h3>
+    </div>
+    <div class="partnerzy__row swiper">
+        <div class="swiper-wrapper">
+            {% for p in fields.partnerzy %}
+                <div class="swiper-slide partnerzy__item">
+                    {% include 'elements/image.twig' with {img:p.logo} only %} 
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>   
+

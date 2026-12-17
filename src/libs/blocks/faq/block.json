@@ -1,0 +1,13 @@
+{
+    "name": "acf/faq",
+    "title": "faq",
+    "description": "faq",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["faq", "pytania"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

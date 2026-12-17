@@ -1,0 +1,12 @@
+{
+    "name": "acf/texttlo",
+    "title": "tekst z tłem",
+    "description": "tekst z tłem",
+    "category": "formatting",
+    "icon": "list-view",
+    "keywords": ["text", "tekst", "tło"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

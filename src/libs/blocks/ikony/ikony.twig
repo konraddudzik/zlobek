@@ -1,0 +1,16 @@
+<section id="s{{loop.index}}" class="ikony">
+    <div class="ikony__row">
+        {% for i in fields.ikony %}
+            <div class="ikony__item">
+                <div class="ikony__item--img">
+                    {% include 'elements/image.twig' with {img:i.ikona} only %} 
+                </div>
+                <div class="ikony__item--content">
+                    <div class="ikony__item--t">{{i.t}}</div>
+                    <div class="ikony__item--desc">{{i.desc}}</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+            
+</section>

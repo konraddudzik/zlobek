@@ -1,0 +1,13 @@
+{
+    "name": "acf/wybranewpisy",
+    "title": "wybranewpisy",
+    "description": "wybranewpisy",
+    "style": [ "file:./my-block.css" ],
+    "category": "formatting",
+    "icon": "format-aside",
+    "keywords": ["wybranewpisy", "wpis", "wybrane", "blog"],
+    "acf": {
+        "mode": "preview",
+        "renderCallback": "my_acf_block_render_callback"
+    }
+}

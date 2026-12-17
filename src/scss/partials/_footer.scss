@@ -1,0 +1,614 @@
+@use "../modules/index" as *;
+.footermain{
+    padding-top: 30px;
+    background: linear-gradient(to right, #f4f4f4 50%, #231F20 50%);
+    position: relative;
+    @include to (980px){
+        background: #f4f4f4;
+    }
+    @include to (720px){
+        padding-top: 40px;
+    }
+    .wrapper{
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        @include to (980px){
+            flex-wrap: wrap;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .m5{
+            max-width: 520px;
+        }
+        .upper{
+            b,strong{
+                color: $red;
+                font-family: inherit;
+            }
+        }
+    }
+    .fm{
+        &__col{
+            width: calc(50% - 15px);
+            @include to (980px){
+                width: 100%;
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+        &__firma{
+            color: $black;
+            font-family: Rubik;
+            font-size: $size18;
+            font-style: normal;
+            font-weight: 800;
+            line-height: 1.4em; /* 144.444% */
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        &__small{
+            color: var(--czrny, #231F20);
+            font-family: Rubik;
+            font-size: $size14;
+            font-style: normal;
+            font-weight: 300;
+            line-height: 1.5em; /* 150% */
+            letter-spacing: 0.07px;
+            margin-bottom: 10px;
+        }
+        &__link{
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            color: $red;
+            font-family: Rubik;
+            font-size: $size20;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.2em; /* 120% */
+            @include to (600px){
+                font-size: 18px;
+            }
+            svg{
+                margin-right: 10px;
+            }
+            &:hover{
+                color: $red;
+                text-decoration: underline;
+            }
+        }
+        &__line{
+            width: 100%;
+            height: 1px;
+            background-color: $red;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+        &__person{
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            &--l{
+                width: 100px;
+                margin-right: 15px;
+                @include to (600px){
+                    width: 80px;
+                }
+                img{
+                    width: 100%;
+                    height: auto;
+                    border-radius: 50%;
+                }
+            }
+            &--r{
+                display: flex;
+                flex-direction: column;
+                width: calc(100% - 115px);
+                @include to (600px){
+                    width: calc(100% - 95px);
+                }
+            }
+            &--low{
+                color: $black;
+                font-family: Rubik;
+                font-size: $size14;
+                font-style: normal;
+                font-weight: 300;
+                line-height: 1.5em; /* 150% */
+                letter-spacing: 0.07px;
+            }
+            &--name{
+                color: $black;
+                font-family: Rubik;
+                font-size: $size24;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 1.3em; /* 133.333% */
+                margin-bottom: 10px;
+                @include to (600px){
+                    font-size: $size20;
+                }
+            }
+        }
+        &__social{
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            color: $black;
+            font-family: Rubik;
+            font-size: $size20;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.2em; /* 120% */
+            svg{
+                margin-right: 10px;
+            }
+            &:hover{
+                color: $red;
+                text-decoration: underline;
+            }
+        }
+        &__logo{
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            img{
+                @include to (600px){
+                    max-width: 200px;
+                }
+            }
+        }
+        &__formcol{
+            padding-left: 40px;
+            @include to (980px){
+                background: $black;
+                padding-top: 30px;
+                padding-left: 10px;
+            }
+        }
+        &__form{
+            padding-bottom: 30px;
+            width: 100%;
+            .wpcf7-response-output{
+                background-color: #fff;
+            }
+            &--t{
+                color: #FFF;
+                font-family: Rubik;
+                font-size: $size28;
+                font-style: normal;
+                font-weight: 800;
+                line-height: 1.3em; /* 114.286% */
+                margin-bottom: 25px;
+            }
+            label{
+                width: 100%;
+                color: #fff;
+                font-family: "Rubik";
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 140%; /* 19.6px */
+                margin-bottom: 10px;
+                .wpcf7-form-control-wrap{
+                    display: block;
+                    margin-top: 10px;
+                }
+            }
+            .redstar{
+                color: #FF5000;
+                font-family: "Rubik";
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 140%;
+            }
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            select,
+            textarea{
+                width: 100%;
+                padding: 10px 15px;
+                box-shadow: none;
+                color: #1D1D1B;
+                font-family: "Rubik";
+                font-size: 14px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 140%; /* 19.6px */
+                max-height: 120px;
+                resize: none;
+                border-radius: 0px;
+                border: 1px solid #1D1D1B;
+                background: #FFF;
+                &::placeholder{
+                    font-size: 14px;
+                    color: $blue;
+                }
+            }
+            .cfrow{
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                @include to (720px){
+                    flex-wrap: wrap;
+                }
+            }
+            .cfcol{
+                width: calc(50% - 15px);
+                @include to (720px){
+                    width: 100%;
+                }
+            }
+            .wpcf7-checkbox{
+                input[type="checkbox"] {
+                    accent-color: $red;
+                }
+                .wpcf7-list-item{
+                    width: calc(50% - 20px);
+                    .wpcf7-list-item-label{
+                        width: 100%;
+                        color: #fff;
+                        font-family: "Rubik";
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 140%; /* 19.6px */
+                    }
+                }
+            }
+            .formcol{
+                & > p {
+                    margin-bottom: 0;
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: space-between;
+                    @include to (720px){
+                        flex-wrap: wrap;
+                    }
+                    label{
+                        width: calc(50% - 10px);
+                        @include to (720px){
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+            .wpcf7-acceptance{
+                .wpcf7-list-item{
+                    margin-left: 0;
+                }
+                .wpcf7-list-item-label{
+                    color: #fff;
+                    font-family: "Rubik";
+                    font-size: 12px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 1.3em; /* 133.333% */
+                    a{
+                        font-family: "Rubik";
+                        font-size: 12px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 1.3em; /* 133.333% */
+                        color: #fff;
+                        text-decoration: underline;
+                        &:hover{ 
+                            color: $blue;
+                            text-decoration: none;
+                        }
+                    }
+                }
+            }
+            p{
+                margin-bottom: 0 !important;
+            }
+            .mainbtnarr{
+                width: auto;
+                display: inline-block;
+                border: none ;
+                background-color: $red;
+                margin-bottom: 0;
+                transition-duration: 0.2s;
+                &:hover{
+                    transition-duration: 0.2s;
+                    background-color: $red;
+                }
+            }
+        }
+    }
+}
+.footertop{
+    padding-bottom: 45px;
+    .wrapper{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        @include to (920px){
+            flex-wrap: wrap;
+        }
+    }
+    &__l,
+    &__r{
+        width: calc(50% - 15px);
+        display: flex;
+        align-items: center;
+        @include to (920px){
+            width: 100%;
+        }
+    }
+    &__l{
+        justify-content: flex-start;
+        @include to (920px){
+            justify-content: center;
+        }
+        @include to (600px){
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    &__r{
+        justify-content: flex-end;
+        @include to (920px){
+            justify-content: center;
+            margin-top: 30px;
+        }
+    }
+    &__logo{
+        margin-right: 40px;
+        @include to (600px){
+            margin-right: 0;
+            margin-bottom: 30px;
+        }
+    }
+}
+.footnews{
+    &__row{
+        padding-bottom: 50px;
+        border-bottom: 1px dashed $accent_color;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+    &__col{
+        width: calc(50% - 15px);
+        @include to (980px){
+            width: 100%;
+            &:first-of-type{
+                margin-bottom: 30px;
+            }
+        }
+    }
+    &__t{
+        color: #fff;
+        b,strong{
+            color: #fff;
+        }
+    }
+    &__form{
+        .tnpbox{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            padding:5px;
+            border-radius: 30px;
+            @include to (600px){
+                background-color: rgba(255,255,255,0);
+                flex-wrap: wrap;
+            }
+            .tnp-submit{
+                width: 150px;
+                height: 48px;
+                padding: 0 6px 0 18px;
+                border: 0;
+                border-radius: 999px;
+                background: #40A0B2;
+                color: #fff;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+                transition: .3s;
+                @include to (600px){
+                    width: 100%;
+                    text-align: center;
+                    justify-content: center;
+                }
+                span {
+                    font-size: 14px;
+                    color: #fff;
+                    white-space: nowrap;
+                }
+
+                svg {
+                    width: 35px;
+                    height: 35px;
+                    transition: transform .3s;
+                    flex-shrink: 0;
+                    margin-left: 10px;
+                }
+
+                &:hover {
+                    background: $blue;
+                }
+            }
+            .tnp-email{
+                width: calc(100% - 150px);
+                border: 0;
+                border-radius: 30px;
+                font-size: 16px;
+                color: #27166F;
+                background: #fff;
+                outline: none;
+                @include to (600px){
+                    width: 100%;
+                    margin-bottom: 5px;
+                }
+                &::placeholder {
+                    color: #7D7D7D;
+                }
+            }
+        }
+        .tnp-privacy-field {
+            margin-top: 8px;
+
+            label {
+                gap: 10px;
+                color: #fff;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+                margin-top: 2px;
+                accent-color: #40A0B2;
+                flex-shrink: 0;
+            }
+
+            a {
+                color: #fff;
+                text-decoration: underline;
+
+                &:hover {
+                    color: #40A0B2;
+                }
+            }
+        }
+    }
+}
+.footercopy{
+    background-color: $black;
+    padding-top: 20px;
+    @include to (720px){
+        padding-top: 0px;
+    }
+    a{
+        color: #EFEFEF;
+        font-family: 'Rubik';
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.1em;
+        &:hover{
+            text-decoration: underline;
+        }
+    }
+    .wrapper{
+        padding-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        @include to (720px){
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding-top: 0;
+            .footercopy__col1{
+                order: 2;
+            }
+            .footercopy__col2{
+                order: 1;
+            }
+            .footercopy__col3{
+                order: 3;
+            }
+        }
+    }
+    &__col,
+    &__copy{
+        color: #fff;
+        font-family: 'Rubik' ;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 19.2px; /* 120% */
+        letter-spacing: 0.24px;
+        @include to (720px){
+            width: 100%;
+            margin-top: 15px;
+        }
+    }
+    &__sm{
+        @include to (720px){
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+    }
+    .menucopy{
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        @include to (720px){
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        &__item{
+            margin: 10px 20px;
+            @include to (980px){
+                margin: 10px;
+            }
+            @include to (720px){
+                margin: 10px;
+                margin-left: 0;
+            }
+        }
+    }
+}
+
+.hidedesk{
+    display: none;
+}
+#footer .hidedesk{
+    display: block;
+}
+
+.nfo{
+    &__input{
+        & > p{
+            background-color: #fff;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 10px;
+            .mainbtnarr{
+                box-shadow: none;
+                margin-bottom: 0 !important;
+                border: none;
+            }
+            .wpcf7-form-control-wrap{
+                width: calc(100% - 152px);
+                height: 100%;
+                input{
+                    border-radius: 50px;
+                    height: 49px;
+                    width: 100%;
+                    border: none;
+                    box-shadow: none;
+                    padding-left: 20px;
+                }
+            }
+        }
+    }
+    .wpcf7-form-control.wpcf7-acceptance{
+        .wpcf7-list-item-label{
+            color: #FFF;
+            font-family: Rubik;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 300;
+            line-height: 1.2em; /* 121.429% */
+        }
+    }
+}

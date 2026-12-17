@@ -1,0 +1,36 @@
+<section id="s{{loop.index}}" class="hero">
+        <div class="wrapper wrapper--br">
+            <div class="hero__bread single__top--bread">
+                {% apply shortcodes %}
+                    [wpseo_breadcrumb]
+                {% endapply  %}
+            </div>
+            <div class="hero__col1">
+                
+                <div class="hero__t2">{{fields.t3}}</div>
+                <h1 class="hero__t">{{fields.tytul}}</h1>
+                <div class="hero__desc">{{fields.desc}}</div>
+                <div class="hero__btns">
+                    {% if fields.btn1 %}
+                        <a href="{{fields.btn1.url}}" target="{{fields.btn1.target}}" class="hero__btn hero__btn--1">
+                            {{fields.btn1.title}}
+                        </a>
+                    {% endif %}
+                    {% if fields.btn2 %}
+                        <a href="{{fields.btn2.url}}" target="{{fields.btn2.target}}" class="hero__btn hero__btn--2">
+                            {{fields.btn2.title}}
+                        </a>
+                    {% endif %}
+                    
+                </div>
+                
+            </div>
+        </div>
+            <div class="hero__bg hero__bg--1">
+            
+                
+                {% include 'elements/image.twig' with {img:fields.foto} only %} 
+
+            </div>
+        </div>
+</section>   

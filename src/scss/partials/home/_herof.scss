@@ -1,0 +1,238 @@
+@use "../../modules/index" as *;
+.herof{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include to (600px){
+        height: auto;
+    }
+    .wrapper{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 70px;
+        padding-bottom: 50px;
+        position: relative;
+        padding-left: 0;
+        z-index: 2;
+        @include to (1100px){
+            flex-wrap: wrap;
+        }
+        @include to (600px){
+            padding-bottom: 0px;
+            padding-top: 30px;
+        }
+    }
+    &__col1{
+        width: calc(50% - 15px);
+        @include to (1100px){
+            width: 100%;
+        }
+    }
+    &__col2{
+        width: calc(50% - 15px);
+        @include to (1100px){
+            width: 100%;
+            display: none;
+        }
+        .herof__img{
+            width: 100%;
+            img{
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+            }
+        }
+    }
+    &__span{
+        width: 50px;
+        height: 5px;
+        background-color: $accent-color;
+        margin-bottom: 25px;
+    }
+    &__t{
+        color: #FFF;
+        font-family: $f1;
+        font-size: 90px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 0.9em; /* 92.857% */
+        margin-bottom: 20px;
+        @include to (1110px){
+            font-size: 44px;
+        }
+        @include to (600px){
+            font-size: 40px;
+        }
+        .herof__t2{
+            color: $accent-color;
+            font-family: $f1;
+            font-size: 90px;
+            font-style: normal;
+            display: block;
+            font-weight: 600;
+            line-height: 0.9em; /* 92.857% */
+             @include to (1110px){
+                font-size: 44px;
+            }
+            @include to (600px){
+                font-size: 40px;
+            }
+        }
+    }
+    &__form{
+        .sliderform{
+            & > p{
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                margin-top: 20px;
+                 width: 100%;
+                label{
+                    color: #FFF;
+                    font-family: $f1;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 140%; /* 19.6px */
+                    width: 33%;
+                    @include to (600px){
+                        width: 100%;
+                    }
+                    input[type='text'],
+                    input[type='tel'],
+                    input[type='email'],
+                    textarea{
+                        width: 100%;
+                        box-shadow: none;
+                        max-height: 120px;
+                        resize: none;
+                        background-color: #fff;
+                        border-radius: 3px;
+                        border: 1px solid #151515;
+                        padding: 8px 16px;
+                        color: #151515;
+                        font-family: $f1;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 140%; /* 22.4px */
+                        &::placeholder{
+                            color: #151515;
+                            font-family: $f1;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 140%; /* 22.4px */
+                        }
+                    }
+                }
+            }
+            .wpcf7-submit{
+                padding: 14px 24px;
+                background-color: $accent-color;
+                border-radius: 0px;
+                color: #151515;
+                font-family: $f1;
+                font-size: 20px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                box-shadow: none;
+                border: none;
+                transition-duration: 0.2s;
+                width: 100%;
+                &:hover{
+                    transition-duration: 0.2s;
+                    background-color: #fff;
+                }
+            }
+        }
+    }
+    &__desc{
+        margin-bottom: 20px;
+        color: #E0E0E0;
+        font-family: $f1;
+        font-size: 28px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.5em; /* 150% */
+        letter-spacing: 0.4px;
+        @include to (600px){
+            font-size: 22px;
+        }
+    }
+    &__btn{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 32px;
+        background-color: $accent-color;
+        color: $black;
+        display: inline-block;
+        border-radius: 40px;
+        font-size: 16px;
+        svg{
+            margin-left: 10px;
+        }
+        &:hover{
+            background-color: #fff;
+            color: $black;
+        }
+    }
+    &__bg{
+        position: absolute;
+        height: 100%;
+        top: 0;
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        &--1{
+            width: 44%;
+            left: 0;
+            width: 100%;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            -o-object-fit: cover;
+            object-fit: cover;
+        }
+    }
+    .lowfont{
+        .herof__t{
+        color: #FFF;
+        font-family: $f1;
+        font-size: 90px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.1em; /* 92.857% */
+        margin-bottom: 20px;
+        @include to (1110px){
+            font-size: 44px;
+        }
+        @include to (600px){
+            font-size: 40px;
+        }
+        .herof__t2{
+            color: $accent-color;
+            font-family: $f1;
+            font-size: 90px;
+            font-style: normal;
+            display: block;
+            font-weight: 600;
+            line-height: 1.1em; /* 92.857% */
+             @include to (1110px){
+                font-size: 44px;
+            }
+            @include to (600px){
+                font-size: 40px;
+            }
+        }
+    }
+    }
+}

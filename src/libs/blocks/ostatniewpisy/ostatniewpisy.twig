@@ -1,0 +1,29 @@
+<section id="s{{loop.index}}" class="swx">
+  
+        <div class="team__top">
+            <div class="team__top--l">
+                <div class="is-style-section__desclow wp-block-paragraph">Baza wiedzy</div>
+                <h3 class="section__title">{{ fields.t }}</h3>
+            </div>
+            <div class="team__top--r">
+                <a href="{{fields.btn.url}}" target="{{fields.btn.target}}" class="team__top--link">
+                    {{ fields.btn.title }}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="37" height="8" viewBox="0 0 37 8" fill="none">
+                    <path d="M31.4169 1.32599L33.771 3.37509L0 3.37669L1.19209e-07 4.98006L33.4904 4.97845L31.2728 6.60988L31.8966 8L37 4.24652L32.1214 1.43051e-06L31.4169 1.32599Z" fill="#32415A"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="swiperpost swiper">
+            <div class="swiper-wrapper">
+                {% for post in post_three %}
+                    <div class="swiper-slide swiperpost__item">
+                        {% include ['tease-' ~ post.post_type ~ '.twig', 'tease.twig'] %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="separator"></div>
+            <div class="swiper-scrollbar"></div>
+        </div>
+
+</section>

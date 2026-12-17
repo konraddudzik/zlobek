@@ -1,0 +1,136 @@
+@use "../../modules/index" as *;
+.skroty{
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    @include to (1280px){
+        justify-content: space-between;
+    }
+    &__item{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 25px 30px;
+        border-radius: 20px;
+        width: calc(33% - 20px);
+        margin-bottom: 20px;
+        margin-right: 20px;
+        transition-duration: 0.2s;
+        @include to (1280px){
+            width: calc(50% - 20px);
+        }
+        @include to (780px){
+            width: 100%;
+            margin-right: 0;
+        }
+        @include to (600px){
+            padding: 20px 10px;
+        }
+        &:nth-child(3n) {
+            @include from (1280px){
+                margin-right: 0;
+            }
+        }
+        &--icon{
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+            @include to (600px){
+                width: 40px;
+                height: 40px;
+            }
+            img{
+                width: 24px;
+                height: auto;
+            }
+        }
+        &--link{
+            width: 40px;
+            height: 40px;
+            border-radius: 50px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            transition-duration: 0.2s;
+            svg{
+                path{
+                    transition-duration: 0.2s;
+                }
+            }
+            @include to (600px){
+                width: 30px;
+                height: 30px;
+            }
+        }
+        &--content{
+            display: flex;
+            flex-direction: column;
+            width: calc(100% - 110px);
+            @include to (600px){
+                width: calc(100% - 90px);
+            }
+        }
+        &--t{
+            color: #2B3E44;
+            font-family: Rubik;
+            font-size: $size20;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.3em; /* 125% */
+            margin-bottom: 5px;
+            @include to (600px){
+                font-size: $size18;
+            }
+        }
+        &--desc{
+            color: #30494D;
+            font-family: Rubik;
+            font-size: $size16;
+            font-style: normal;
+            font-weight: 300;
+            line-height: 1.5em; /* 150% */
+        }
+    }
+    &__itembg{
+        &--blue{
+            background-color: #E6F7FC;
+            .skroty__item--icon{
+                background-color: #52A6C0;
+            }
+        }
+        &--yellow{
+            background-color: #FDF1DD;
+            .skroty__item--icon{
+                background-color: #FBB555;
+            }
+        }
+        &--pink{
+            background-color: #FCECF2;
+            .skroty__item--icon{
+                background-color: #F18CAA;
+            }
+        }
+    }
+    &__item{
+        &:hover{
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+            .skroty__item--link{
+                background-color: #000;
+                transition-duration: 0.2s;
+                svg{
+                    path{
+                        stroke: #fff;
+                        transition-duration: 0.2s;
+                    }
+                }
+            }
+        }
+    }
+}

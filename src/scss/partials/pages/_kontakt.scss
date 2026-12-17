@@ -1,0 +1,641 @@
+@use "../../modules/index" as *;
+.km{
+    border-radius: 20px;
+    background: #fff;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    &__bg{
+        display: none;
+    }
+    &__row{
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        @include to (980px){
+            flex-wrap: wrap;
+        }
+        @include to (600px){
+            padding: 20px 10px;
+        }
+    }
+    &__l{
+        border-radius: 30px;
+        background-color: rgba(34, 67, 130,1);
+        padding: 34px 34px;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        background-size: cover;
+        &::after{
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            object-fit: cover;
+            left: 0;
+            top: 0;
+            content: '';
+            z-index: 2;
+            position: absolute;
+            background-color: rgba(34, 67, 130,0.8);
+        }
+        & > * {
+            z-index: 3;
+            position: relative;
+        }
+        @include to (600px){
+            padding: 30px 10px;
+        }
+        width: calc(50% - 15px);
+        @include to (980px){
+            width: 100%;
+        }
+    }
+    &__r{
+        width: calc(50% - 15px);
+        @include to (980px){
+            width: 100%;
+        }
+    }
+    &__t{
+        color: #40A0B2;
+        font-family: Rubik;
+        font-size: $size32;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 140%; /* 44.8px */
+        margin-bottom: 15px;
+        @include to (600px){
+            font-size: $size26;
+        }
+    }
+    &__desc{
+        color: #FFF;
+        font-family: Rubik;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.4em; /* 140% */
+        margin-bottom: 15px;
+        @include to (600px){
+            font-size: $size16;
+        }
+    }
+    &__listt{
+        color: #FFF;
+        font-family: Rubik;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+    &__ul{
+        list-style: none;
+        padding-left: 0;
+        li{
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            color: #fff;
+            font-family: "Rubik";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            letter-spacing: 0.32px;
+            line-height: 1.6em;
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0.65em;
+                width: 8px;
+                height: 8px;
+                background: $accent_color;
+                border-radius: 50px;
+                transform: translateY(-50%);
+            }
+        }
+    }
+    &__t2{
+        color: #FE9843;
+        text-transform: uppercase;
+        font-family: "Rubik";
+        font-size: 0.875rem;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.3em;
+        letter-spacing: 0.84px;
+        margin-bottom: 15px;
+        position: relative;
+    }
+    &__top{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        margin-top: 25px;
+    }
+    &__avatar{
+        width: 80px;
+        img{
+            width: 100%;
+            height: auto;
+            border-radius: 50px;
+        }
+    }
+    &__info{
+        width: calc(100% - 90px);
+        display: flex;
+        flex-direction: column;
+    }
+    &__name{
+        color: #fff;
+        font-family: Rubik;
+        font-size: $size20;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        margin-bottom: 4px;
+        @include to (600px){
+            font-size: $size16;
+        }
+    }
+    &__job{
+        margin-bottom: 4px;
+        color: #FFF;
+        font-family: Rubik;
+        font-size: $size16;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.5em; /* 150% */
+        @include to (600px){
+            font-size: $size14;
+        }
+    }
+    &__contact{
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        &--t{
+            color: #FFF;
+            font-family: Rubik;
+            font-size: $size16;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.5em; /* 150% */
+            margin-bottom: 10px;
+        }
+        &--btn{
+            color: $blue;
+            font-family: Rubik;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            border-radius: 50px;
+            background: #fff;
+            margin-bottom: 25px;
+            margin-right: 10px;
+            @include to (600px){
+                margin-bottom: 15px;
+            }
+            svg{
+                margin-right: 10px;
+            }
+            &:hover{
+                background-color: $orange;
+                color: #fff;
+            }
+        }
+        &--link{
+            color: #FFF;
+            font-family: Rubik;
+            font-size: $size16;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.5em; /* 150% */
+            text-decoration: underline;
+            &:hover{
+                text-decoration: none;
+                color: #fff;
+            }
+        }
+    }
+    &__form{
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+        margin-top: 30px;
+        .wpcf7-response-output{
+            background-color: #fff;
+        }
+        label{
+            width: 100%;
+            color: $blue;
+            font-family: "Rubik";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 140%; /* 19.6px */
+            margin-bottom: 10px;
+            .wpcf7-form-control-wrap{
+                display: block;
+                margin-top: 10px;
+            }
+        }
+        .redstar{
+            color: #FF5000;
+            font-family: "Rubik";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 140%;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea{
+            width: 100%;
+            padding: 10px 15px;
+            box-shadow: none;
+            color: #000;
+            font-family: "Rubik";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 140%; /* 19.6px */
+            max-height: 120px;
+            resize: none;
+            border-radius: 10px;
+            border: 1px solid #224382;
+            background: #FFF;
+            &::placeholder{
+                font-size: 14px;
+                color: $blue;
+            }
+        }
+        .cfrow{
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            @include to (720px){
+                flex-wrap: wrap;
+            }
+        }
+        .cfcol{
+            width: calc(50% - 15px);
+            @include to (720px){
+                width: 100%;
+            }
+        }
+        .formcol{
+            & > p {
+                margin-bottom: 0;
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                @include to (720px){
+                    flex-wrap: wrap;
+                }
+                label{
+                    width: calc(50% - 10px);
+                    @include to (720px){
+                        width: 100%;
+                    }
+                }
+            }
+        }
+        .wpcf7-acceptance{
+            .wpcf7-list-item{
+                margin-left: 0;
+            }
+            .wpcf7-list-item-label{
+                color: $blue;
+                font-family: "Rubik";
+                font-size: 12px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 1.3em; /* 133.333% */
+                a{
+                    font-family: "Rubik";
+                    font-size: 12px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 1.3em; /* 133.333% */
+                    color: $blue;
+                    text-decoration: underline;
+                    &:hover{ 
+                        color: $blue;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+        p{
+            margin-bottom: 0 !important;
+        }
+        .mainbtnarr{
+            width: auto;
+            display: inline-block;
+            border: none ;
+            background-color: $orange;
+            margin-bottom: 0;
+            transition-duration: 0.2s;
+            &:hover{
+                transition-duration: 0.2s;
+                background-color: $blue;
+            }
+        }
+    }
+}
+.kontakt{
+    &__rowbig{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    &__col{
+        width: calc(50% - 30px);
+        @include to (920px){
+            width: 100%;
+        }
+    }
+    &__t{
+        color: $kolor-1;
+        font-family: Rubik;
+        font-size: $size32;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.3em; /* 131.25% */
+        @include to (600px){
+            font-size: $size24;
+        }
+    }
+    &__t2{
+        color: $akcent2;
+        font-family: Rubik;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.3em; /* 170% */
+        margin-bottom: 20px;
+    }
+    &__item{
+        color: $kolor-1;
+        font-family: Rubik;
+        font-size: $size16;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.3em; /* 225% */
+        margin-bottom: 15px;
+        &:last-of-type{
+            margin-bottom: 0;
+        }
+        &--b{
+            font-size: $size32;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        &--a{
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            svg{
+                margin-right: 10px;
+            }
+            &:hover{
+                text-decoration: underline;
+            }
+        }
+    }
+    &__row{
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-top: 1px solid #D1D2D4;
+        border-bottom: 1px solid #D1D2D4;
+        padding-top: 30px;
+        margin-bottom: 30px;
+    }
+    &__c{
+        width: calc(50% - 15px);
+        margin-bottom: 30px;
+        display: flex;
+        flex-direction: column;
+        @include to (600px){
+            width: 100%;
+        }
+    }
+    &__people{
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+    &__per{
+        width: calc(50% - 15px);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        @include to (600px){
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        &--avatar{
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+            img{
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+        }
+        &--name{
+            color: $kolor-1;
+            font-family: Rubik;
+            font-size: $size24;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.5em; /* 160% */
+        }
+        &--desc{
+            color: $akcent3;
+            font-family: Rubik;
+            font-size: $size14;
+            font-style: normal;
+            font-weight: 300;
+            line-height: 1.5em; /* 160% */
+            margin-top: 10px;
+        }
+        &--link{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #082643;
+            font-family: Rubik;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 140%; /* 22.4px */
+            margin-top: 10px;
+            svg{
+                margin-right: 10px;
+            }
+            &:hover{
+                text-decoration: underline;
+            }
+        }
+    }
+}
+       
+.cv-upload {
+    width: 100%;
+
+    &__area {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        width: 100%;
+        min-height: 88px;
+        padding: 15px;
+        border: 2px solid #C09767;
+        border-radius: 10px;
+        background: #F5F5F5;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.25s ease;
+
+        &:hover,
+        &.is-dragover {
+            background: #DFF0F3;
+        }
+    }
+
+    &__icon {
+        color: $blue;
+        font-size: 17px;
+        line-height: 1;
+        margin-bottom: 2px;
+    }
+
+    &__title {
+        color: $blue;
+        font-family: Rubik, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    &__info {
+        margin-top: 4px;
+        color: #777;
+        font-family: Rubik, sans-serif;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    &__formats {
+        color: #777;
+        font-family: Rubik, sans-serif;
+        font-size: 10px;
+        line-height: 1.2;
+    }
+
+    &__input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    &__filename {
+        margin-top: 7px;
+        color: $blue;
+        font-family: Rubik, sans-serif;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+}
+.smalltext,
+.smalltext p{
+    color: var(--Akcent2, #32415A);
+    font-family: Rubik;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 1.3em; /* 141.667% */
+    a{
+        color: #082643;
+        text-decoration: underline;
+        font-weight: 400;
+    }
+}
+.cv{
+    margin-bottom: 0 !important;
+}
+
+
+
+.google-map-placeholder {
+    width: 100%;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #f1f1f1;
+    text-align: center;
+}
+
+.google-map-placeholder__content {
+    max-width: 420px;
+}
+
+.google-map-placeholder__icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.google-map-placeholder__content h3 {
+    margin-bottom: 10px;
+}
+
+.google-map-placeholder__content p {
+    margin-bottom: 20px;
+}
+
+.google-map-placeholder__button {
+    display: block;
+    margin: 0 auto 15px;
+    padding: 14px 25px;
+    border: 0;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+}
+
+.google-map-placeholder__content a {
+    color: #222;
+    text-decoration: underline;
+}

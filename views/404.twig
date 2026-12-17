@@ -1,0 +1,43 @@
+{% extends "base.twig" %}
+
+{% block content %}
+	<div class="error404__bread">
+		<div class="wrapper">
+			<div class="st__bread">
+				{% apply shortcodes %}
+					[wpseo_breadcrumb]
+				{% endapply  %}
+			</div>
+		</div>
+	</div>
+	<div class="error404__row">
+		<div class="error404__image">
+			<img src="{{theme.link}}/assets/gfx/errorline.png" alt="error">
+		</div>
+		<div class="wrapper">
+			<div class="error404__wrap">
+				<div class="error404__image">
+					<img src="{{theme.link}}/assets/gfx/error.jpg" alt="error">
+				</div>
+				<div class="error404__text">
+					<h2 class="section__title section__title--center">UPSS! Nie znaleźliśmy tej strony</h2>
+					<div class="error404__desc section__desc section__desc--center">Adres, który próbujesz otworzyć, nie istnieje lub został przeniesiony. <br />Wróć na stronę główną albo skontaktuj się z nami – pomożemy Ci znaleźć to, czego potrzebujesz.</div>
+					<div class="separator"></div>
+					<div class="btnrow xcenter1 xright">
+						<a href="/" target="" class="mainbtnarr red1 white">
+											
+							Strona główna
+							<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
+							<path d="M3 14.9998C3.19 14.9998 3.38 14.9298 3.53 14.7798L15.56 3.05973C15.85 2.76973 15.85 2.28973 15.56 1.99973C15.27 1.70973 14.79 1.70973 14.5 1.99973L2.47 13.7198C2.18 14.0098 2.18 14.4898 2.47 14.7798C2.62 14.9298 2.81 14.9998 3 14.9998Z" fill="white"></path>
+							<path d="M15 13.52C15.41 13.52 15.75 13.18 15.75 12.77V2.5C15.75 2.09 15.41 1.75 15 1.75H4.73C4.32 1.75 3.98 2.09 3.98 2.5C3.98 2.91 4.32 3.25 4.73 3.25H14.25V12.77C14.25 13.18 14.59 13.52 15 13.52Z" fill="white"></path>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+
+            
+{% endblock %}

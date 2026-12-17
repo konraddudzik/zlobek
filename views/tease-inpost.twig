@@ -1,0 +1,8 @@
+{% extends "tease.twig" %}
+
+{% block content %}
+	<div class="swinpost">
+			<div class="swinpost__title"><a href="{{post.link}}">{{ post.title| excerpt(10) }}</a></div>
+            <span class="swinpost__time">{{ post.reading_time }} min czytania</span>
+	</div>
+{% endblock %}

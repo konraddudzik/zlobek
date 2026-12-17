@@ -1,0 +1,45 @@
+{% extends "tease.twig" %}
+
+{% block content %}
+	<div class="sw__post">
+		<div class="sw__image">
+			{% if post.thumbnail.src %}
+				<a href="{{post.link}}">
+					<img src="{{ post.thumbnail.src|resize(500)}}" alt="{{post.title}}"/>
+				</a> 
+			{% else %}
+				<a href="{{post.link}}">
+					<img src="/wp-content/uploads/2025/03/emptypost.png" />
+				</a> 
+			{% endif %}
+			<div class="bs__cats">
+				{% for post_cat in post.terms('kategoria') %}
+						<a href="{{ post_cat.link }}">{{ post_cat.name }}</a>
+				{% endfor %}
+			</div>
+
+			{% set avatar = get_image(post.author.meta('avatar')) %}
+
+			{% if avatar %}
+				<div class="sw__avatar">
+					<img src="{{ avatar.src }}" alt="{{ post.author.name }}">
+				</div>
+			{% endif %}
+		</div>
+		<div class="sw__content">
+			<h3 class="sw__title"><a href="{{post.link}}">{{ post.title| excerpt(10) }}</a></h3>
+			<div class="sw__desc">
+				{{ post.excerpt|striptags|slice(0, 120) }}...
+			</div>
+			<div class="sw__meta">
+				<span class="sw__date">{{post.date}}</span>
+				<a href="{{post.link}}" class="sw__arrbtn">
+					<svg xmlns="http://www.w3.org/2000/svg" width="49" height="49" viewBox="0 0 49 49" fill="none">
+					<circle cx="24.5" cy="24.5" r="24.5" fill="#40A0B2"/>
+					<path d="M10 24.5547H38.1154M31.0607 31.6094L38.1154 24.5547L31.0607 17.5" stroke="white" stroke-width="3" stroke-linecap="round"/>
+					</svg>
+				</a>
+			</div>
+		</div>	
+	</div>
+{% endblock %}

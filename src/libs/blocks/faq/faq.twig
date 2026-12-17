@@ -1,0 +1,48 @@
+
+{% if fields.faq %}
+<section class="faq">
+    <div class="faq-wrapper">
+        {% for f in fields.faq %}
+            {% set answer_id = 'faq-answer-' ~ random() ~ '-' ~ loop.index %}
+
+            <div class="faq-item">
+                <button
+                    type="button"
+                    class="faq-question"
+                    aria-expanded="false"
+                    aria-controls="{{ answer_id }}"
+                >
+                    {{ f.ask }}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+                    <path d="M2 9.7998H17" stroke-width="4" stroke-linecap="round" stroke="#ED1C24"/>
+                    <path class="nomin" d="M9.20007 2L9.20007 17" stroke-width="4" stroke-linecap="round" stroke="#ED1C24"/>
+                    </svg>
+                </button>
+
+                <div class="faq-answer" id="{{ answer_id }}">
+                    {{ f.answ }}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {% for f in fields.faq %}
+        {
+            "@type": "Question",
+            "name": {{ f.ask|striptags|trim|json_encode|raw }},
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ f.answ|striptags|trim|json_encode|raw }}
+            }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+}
+</script>
+{% endif %}

@@ -1,0 +1,44 @@
+<section class="herorow swiper">
+    <div class="swiper-wrapper">
+        {% for s in fields.slider %}
+            <div class="hero swiper-slide">
+                <div class="wrapper">
+                    <div class="hero__col1">
+                        <div class="hero__t2">
+                            <div class="hero__t2--icon">{% include 'elements/image.twig' with {img:s.icon} only %} </div>
+                            {{s.t2}}
+                        </div>
+                        <h2 class="hero__t">{{s.tytul}}</h2>
+                        <div class="hero__desc">{{s.desc}}</div>
+                        {% if s.link %}
+                            <div class="hero__btns">
+                                <a href="{{s.link.url}}" target="{{s.link.target}}" class="hero__btn hero__btn--1">
+                                    {{s.link.title}}
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 12H19M13 18L19 12L13 6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+                                    </svg>
+                                </a>
+                            
+                            </div>
+                        {% endif %}
+                        
+                    </div>
+                    <div class="hero__col2">
+                        <div class="hero__img">
+                            {% include 'elements/image.twig' with {img:s.foto} only %} 
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__vector">
+                    <img src="/wp-content/themes/zlobek/assets/gfx/hero1_vector.png" alt="zakopane" />
+                </div>
+            </div>
+        {% endfor %}
+    </div>   
+    <div class="hero__ars">
+        <div class="wrapper">
+            <div class="hero__ars--line"><div class="swiper-pagination"></div></div>
+        </div>
+    </div>
+    
+</section>

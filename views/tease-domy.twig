@@ -1,0 +1,80 @@
+{% extends "tease.twig" %}
+
+{% block content %}
+
+    <a href="{{post.link}}" class="loc">  
+        <div class="loc__col loc__img">
+            {% if post.thumbnail.src %}
+                <img src="{{ post.thumbnail.src }}" />
+			{% endif %}
+        </div>
+        <div class="loc__col loc__nl">
+            <small>Budynek / Numer lokalu:</small>
+            {{post.budynek}}{% if post.numer_lokalu %} / {% endif %}{{post.numer_lokalu}}
+        </div>
+        <div class="loc__col loc__powl">
+            <small>pow. użytkowa:</small>
+            {{post.powierzchnia_uzytkowa}} m<sup>2</sup>
+        </div>
+        <div class="loc__col loc__powl">
+            <small>pow. lokalu:</small>
+            {{post.powierzchnia_lokalu}} m<sup>2</sup>
+        </div>
+        <div class="loc__col loc__powog">
+            <small>pow. ogrodu:</small>
+            {{post.powierzchnia_ogrodka}} m<sup>2</sup>
+        </div>
+        <div class="loc__col loc__pietro">
+            <small>pow. działki:</small>
+            {{post.powierzchnia_dzialki}} m<sup>2</sup>
+        </div>
+        <div class="loc__col loc__st loc__st--{{post.status_budynku.value}}">
+            <small>Status:</small>
+            {{post.status_budynku.label}}
+        </div>
+        <div class="loc__col loc__price">
+            <small>Cena:</small>
+            <div class="price__main">{{ post.price|number_format(0, '', ' ') }} zł brutto</div>
+            <div class="price__m2">
+                {% if post.price and post.powierzchnia_uzytkowa and post.powierzchnia_uzytkowa != 0 %}
+                    {% set pricem2 = (post.price / post.powierzchnia_uzytkowa) | round(2) %}
+                    {{ pricem2|number_format(2, ',', ' ') }} zł/m<sup>2</sup>
+                {% else %}
+                    Brak danych
+                {% endif %}
+            </div>
+ 
+            {% set thirty_days_ago = "now"|date_modify("-30 days")|date("U") %}
+            {% set lowest_price_30d = null %}
+
+            {% for item in post.meta('price_history') %}
+                {% set item_timestamp = item.date|date("U") %}
+                {% if item_timestamp >= thirty_days_ago %}
+                    {% set item_price = 0 + item.price %}
+                    {% if lowest_price_30d is null or item_price < lowest_price_30d %}
+                        {% set lowest_price_30d = item_price %}
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            <div class="price__omnibus">
+                {% if lowest_price_30d is not null %}
+                    <p>Najniższa cena z ostatnich 30 dni: {{ lowest_price_30d|number_format(0, '', ' ') }} zł</p>
+                {% else %}
+                    <p>Brak danych o najniższej cenie.</p>
+                {% endif %}
+            </div>
+
+            <div class="price__story">
+                <div class="storytitle">Historia cen:</div>
+                <ul>
+                    {% for item in post.price_history %}
+                        <li>{{ item.date }} – {{ item.price|number_format(0, '', ' ') }} zł</li>
+                    {% else %}
+                        <li>Brak historii cen.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </a>
+{% endblock %}

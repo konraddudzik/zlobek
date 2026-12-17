@@ -1,0 +1,183 @@
+@use "../../modules/index" as *;
+.texttlo{
+    padding: 20px;
+    border-radius: 10px;
+    @include to (760px){
+        padding: 15px 10px;
+    }
+    &__row{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        &.align_1{
+            align-items: flex-start;
+        }
+    }
+    &__t{
+        font-family: Rubik;
+        font-size: $size18;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.3em; /* 160% */
+        text-align: center;
+        *{
+            color: inherit;
+        }
+    }
+    &__desc{
+        margin-top: 15px;
+        font-family: Rubik;
+        font-size: $size18;
+        text-align: center;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.5em; /* 160% */
+        max-width: 900px;
+        @include to (760px){
+            font-size: $size16;
+        }
+        * {
+            color: inherit;
+        }
+    }
+    &__podpis{
+        text-align: center;
+        font-family: Rubik;
+        font-size: $size16;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.5em; /* 150% */
+        margin-top: 25px;
+        * {
+            color: inherit;
+        }
+    }
+    .align_1{
+        .texttlo__desc,
+        .texttlo__t,
+        .texttlo__podpis{
+            text-align: left;
+        }
+    }
+    &.texttlo2{
+        border-radius: 0 20px 20px 0;
+        .texttlo__desc,
+        .texttlo__t,
+        .texttlo__podpis{
+            text-align: left;
+        }
+        .texttlo__row{
+            align-items: flex-start;
+        }
+        .align_center1{
+            .texttlo__desc,
+            .texttlo__t,
+            .texttlo__podpis{
+                text-align: center;
+            }
+            &.texttlo__row{
+                align-items: center;
+            }
+        }
+        .texttlo__desc{
+            font-size: 16px;
+        }
+        ul{
+            list-style: none;
+            padding-left: 0;
+            li{
+                position: relative;
+                padding-left: 20px;
+                margin-bottom: 10px;
+                color: inherit;
+                font-family: "Rubik";
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+                letter-spacing: 0.32px;
+                line-height: 1.6em;
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 0.65em;
+                    width: 8px;
+                    height: 8px;
+                    background: $orange;
+                    border-radius: 50px;
+                    transform: translateY(-50%);
+                }
+            }
+        }
+    }
+    &.expert{
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        @include to (1281px){
+            flex-wrap: wrap;
+        }
+        .texttlo__row{
+            width: calc(100% - 250px);
+            @include to (1281px){
+                width: 100%;
+                margin-bottom: 15px;
+            }
+        }
+        .exp{
+            width: 230px;
+            padding-left: 30px;
+            display: flex;
+            flex-direction: column;
+            @include to (1281px){
+                width: 100%;
+            }
+            &__foto{
+                width: 47px;
+                height: 47px;
+                margin-bottom: 10px;
+                img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: contain;
+                    border-radius: 50%;
+                }
+            }
+            &__name{
+                font-family: Rubik;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 140%; /* 22.4px */
+            }
+            &__job{
+                color: #FFF;
+                font-family: Rubik;
+                font-size: 13px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 24px; /* 184.615% */
+            }
+        }
+    }
+}
+.texttlo.texttlo2 .texttlo__row.texttlo__rowcol{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    flex-direction: row;
+    .texttlo__col1{
+        width: calc(33% - 15px);
+        @include to (980px){
+            width: 100%;
+        }
+    }
+    .texttlo__col2{
+        width: calc(66% - 15px);
+        @include to (980px){
+            width: 100%;
+        }
+    }
+}

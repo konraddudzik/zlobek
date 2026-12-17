@@ -1,0 +1,19 @@
+{% extends "tease.twig" %}
+
+{% block content %}
+	<div class="ds__post">
+		<div class="ds__image">
+			{% if post.dom_img.url %}
+				<a href="{{post.link}}">
+					<img class="m" src="{{ post.dom_img.url }}" />
+					<img class="m2" src="{{ post.thumbnail.src }}" />
+				</a> 
+			{% endif %}
+		</div>
+		<div class="ds__content">
+			<div class="ds__adres">{{post.adres}}</div>
+			<h3 class="ds__postitle"><a href="{{post.link}}">{{ post.tytul_slider }}</a></h3>
+			<div class="ds__desc">{{ post.opis_slider}}</div>
+		</div>
+	</div>
+{% endblock %}
